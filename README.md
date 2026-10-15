@@ -20,3 +20,24 @@
 
 个人学习记录不加入Git版本管理。
 需要保留这些记录时，应单独备份JSON文件。
+
+##开发环境
+
+使用 python 3.13。
+
+创建虚拟环境：
+
+```powershell
+py -3.13 -m venv .venv313
+```
+安装依赖：
+
+```powershell
+.\.venv313\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+运行学习记录工具：
+
+```powershell
+.\.venv313\Scripts\python.exe study_tracker/main.py
+```
