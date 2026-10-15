@@ -1,6 +1,5 @@
 import os
 import httpx
-from pyexpat.errors import messages
 
 URL = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-flash"
@@ -33,7 +32,7 @@ def ask_model(api_key,messages):
     choice = data["choices"][0]
     answer = choice["message"]["content"]
 
-    if not isinstance(answer,str) or answer == "":
+    if not isinstance(answer,str) or answer.strip() == "":
         raise ValueError("模型没有返回有效的回答文本。")
 
     if choice.get("finish_reason") == "length":
