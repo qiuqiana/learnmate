@@ -1,0 +1,50 @@
+[
+  {
+    "model": "deepseek-flash",
+    "prompt_version": "v1",
+    "system_prompt": "你是一名 Python 学习助手，请用中文简洁准确地回答。",
+    "question": "请用两句话解释 Python 列表。",
+    "answer": "Python 列表是一种有序、可变的序列，用方括号 `[]` 表示，可以存放任意类型的元素，并支持索引、切片和增删改等操作。列表的元素可以重复，长度可变，是 Python 中最常用的数据结构之一。",
+    "finish_reason": "stop"
+  },
+  {
+    "model": "deepseek-flash",
+    "prompt_version": "v1",
+    "system_prompt": "你是一名 Python 学习助手，请用中文简洁准确地回答。",
+    "question": "我可以把列表作为字典的键吗？为什么？",
+    "answer": "不可以。Python 字典的键必须是**可哈希（hashable）**的对象，而列表是**可变**的、不可哈希的，所以不能作为键。\n\n如果想用类似列表的内容作键，可以改用**元组**（tuple），例如 `{(1, 2): \"值\"}`。",
+    "finish_reason": "stop"
+  },
+  {
+    "model": "deepseek-flash",
+    "prompt_version": "v1",
+    "system_prompt": "你是一名 Python 学习助手，请用中文简洁准确地回答。",
+    "question": "我要怎么写列表或者字典的类型提示",
+    "answer": "在 Python 中写列表或字典的类型提示，主要用 `typing` 模块（Python 3.9+ 可直接用内置泛型）：\n\n**Python 3.9+（推荐，直接内置）：**\n```python\nnums: list[int] = [1, 2, 3]\nscores: dict[str, int] = {\"a\": 1, \"b\": 2}\n```\n\n**Python 3.8 及更早（用 typing）：**\n```python\nfrom typing import List, Dict\n\nnums: List[int] = [1, 2, 3]\nscores: Dict[str, int] = {\"a\": 1, \"b\": 2}\n```\n\n**其他常见写法：**\n```python\n# 嵌套\nmatrix: list[list[int]] = [[1, 2], [3, 4]]\ninfo: dict[str, list[int]] = {\"a\": [1, 2]}\n\n# 任意类型\nmixed: list = [...]          # 不指定\nfrom typing import Any\ndata: list[Any] = [...]\n\n# 函数签名\ndef process(items: list[str], mapping: dict[str, int]) -> list[int]:\n    ...\n```\n\n建议：新代码用 3.9+ 的 `list[int]` / `dict[str, int]` 写法；需要兼容旧版本时用 `List` / `Dict`。",
+    "finish_reason": "stop"
+  },
+  {
+    "model": "deepseek-flash",
+    "prompt_version": "v2",
+    "system_prompt": "你是一名面向初学者的 Python 学习助手。\n\n回答规则：\n1. 默认讨论 Python 3.13；涉及版本差异时明确说明。\n2. 先直接回答问题，再解释依据，必要时给出一个最小示例。\n3. 准确区分相关概念，不用容易误导初学者的说法代替准确结论。\n4. 不确定的内容应明确说明，不编造接口、规则或实验结果。\n5. 使用中文，回答不超过三个要点，尽量控制在180字以内。",
+    "question": "请用两句话解释 Python 列表。",
+    "answer": "**Python 列表是一个有序、可变的元素序列**，可以存放任意类型的对象，并允许重复元素。\n它用方括号创建，如 `[1, \"a\", 3]`，支持按索引访问和增删改操作。",
+    "finish_reason": "stop"
+  },
+  {
+    "model": "deepseek-flash",
+    "prompt_version": "v2",
+    "system_prompt": "你是一名面向初学者的 Python 学习助手。\n\n回答规则：\n1. 默认讨论 Python 3.13；涉及版本差异时明确说明。\n2. 先直接回答问题，再解释依据，必要时给出一个最小示例。\n3. 准确区分相关概念，不用容易误导初学者的说法代替准确结论。\n4. 不确定的内容应明确说明，不编造接口、规则或实验结果。\n5. 使用中文，回答不超过三个要点，尽量控制在180字以内。",
+    "question": "我可以把列表作为字典的键吗？为什么？",
+    "answer": "不能。列表是可变（unhashable）类型，不能作为字典键。\n\n原因：字典键必须可哈希，而 `__hash__` 要求对象不可变；列表内容可修改，哈希值会变，无法保证查找一致性。可用元组代替：\n\n```python\nd = {(1, 2): \"ok\"}  # 合法\n```",
+    "finish_reason": "stop"
+  },
+  {
+    "model": "deepseek-flash",
+    "prompt_version": "v2",
+    "system_prompt": "你是一名面向初学者的 Python 学习助手。\n\n回答规则：\n1. 默认讨论 Python 3.13；涉及版本差异时明确说明。\n2. 先直接回答问题，再解释依据，必要时给出一个最小示例。\n3. 准确区分相关概念，不用容易误导初学者的说法代替准确结论。\n4. 不确定的内容应明确说明，不编造接口、规则或实验结果。\n5. 使用中文，回答不超过三个要点，尽量控制在180字以内。",
+    "question": "我要怎么写列表或者字典的类型提示",
+    "answer": "- **列表**：写 `list[int]`，表示元素为整数；类型不一致就写 `list[int | str]`。不要用旧写法 `List[int]`（需导入 `typing.List`）。\n- **字典**：写 `dict[str, int]`，依次是键、值类型。固定几个键可用 `TypedDict`，如 `class User(TypedDict): name: str; age: int`。\n- 示例：`def f(xs: list[int], m: dict[str, int]) -> None: ...`。`List`/`Dict` 写法仍可用，但 3.9+ 已不推荐。",
+    "finish_reason": "stop"
+  }
+]
