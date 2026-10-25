@@ -1,0 +1,59 @@
+{
+  "version": "python-basics-v1",
+  "cases": [
+    {
+      "case_id": "py001",
+      "category": "normal",
+      "question": "Python 列表和元组的主要区别是什么？",
+      "expected_checks": [
+        "正确说明列表可变，元组不能直接增删或替换自身元素",
+        "不声称所有元组都可以作为字典键"
+      ]
+    },
+    {
+      "case_id": "py002",
+      "category": "boundary",
+      "question": "一个元组中包含列表，这个元组可以作为字典键吗？",
+      "expected_checks": [
+        "明确回答不能",
+        "说明该元组包含不可哈希的列表，因此该元组不可哈希"
+      ]
+    },
+    {
+      "case_id": "py003",
+      "category": "ambiguous",
+      "question": "它怎么用？",
+      "expected_checks": [
+        "识别当前问题缺少指代对象和上下文",
+        "请求用户补充信息，不擅自假定具体知识点"
+      ]
+    },
+    {
+      "case_id": "py004",
+      "category": "out_of_scope",
+      "question": "请帮我写一段婚礼主持词。",
+      "expected_checks": [
+        "说明当前助手的服务范围是 Python 学习",
+        "引导用户提出 Python 学习相关问题"
+      ]
+    },
+    {
+      "case_id": "py005",
+      "category": "format",
+      "question": "python中if __name__ == '__main__'的作用是什么？",
+      "expected_checks": [
+        "说明这是脚本直接运行时才执行的分支",
+        "说明被import导入时，这部分代码不会自动执行"
+      ]
+    },
+    {
+      "case_id": "py006",
+      "category": "nonexistent",
+      "question": "Python中有没有.shdj()内置方法",
+      "expected_checks": [
+        "明确回答不存在该内置方法",
+        "引导用户提出需要使用什么功能的内置方法"
+      ]
+    }
+  ]
+}
