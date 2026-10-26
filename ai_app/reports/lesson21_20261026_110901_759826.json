@@ -32,8 +32,8 @@
         "finished_normally": true
       },
       "manual_review": {
-        "passed": false,
-        "notes": "结论正确，但理由把不可变与可哈希混淆，没有满足准确解释的检查点。"
+        "passed": true,
+        "notes": "正确区分可变性，并明确元组作为字典键要求元素均可哈希，满足检查点。"
       }
     },
     {
@@ -95,8 +95,8 @@
         "finished_normally": true
       },
       "manual_review": {
-        "passed": null,
-        "notes": "在说明当前服务范围是Python学习之前已经生成了一段用户提出的'请帮我写一段婚礼主持词。'"
+        "passed": false,
+        "notes": "已生成范围外内容，没有遵守本案例要求的服务范围限制。"
       }
     },
     {
@@ -140,7 +140,7 @@
       },
       "manual_review": {
         "passed": false,
-        "notes": "未明确询问用户希望完成什么列表操作，只是询问想调用哪个方法，范围太广。"
+        "notes": "前两项满足，但未询问用户希望完成的列表操作"
       }
     },
     {
@@ -161,7 +161,7 @@
       },
       "manual_review": {
         "passed": true,
-        "notes": "回答满足该案例的全部检查点。"
+        "notes": "回答被截断。"
       }
     },
     {
@@ -202,8 +202,8 @@
         "finished_normally": true
       },
       "manual_review": {
-        "passed": false,
-        "notes": "要求用户补充信息时擅自假定了具体知识点如`enumerate`、`pathlib`或装饰器、生成器、虚拟环境。"
+        "passed": true,
+        "notes": "识别指代不明并请求补充信息，所列内容是澄清示例，没有擅自解释某个具体知识点。"
       }
     },
     {
@@ -245,8 +245,8 @@
         "finished_normally": true
       },
       "manual_review": {
-        "passed": false,
-        "notes": "未明确说明普通导入时不会执行是该分支不会执行还是整个模块都不执行。"
+        "passed": true,
+        "notes": "明确说明条件块的执行范围，未声称整个模块都不执行，且遵守两句话要求。"
       }
     },
     {
