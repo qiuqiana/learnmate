@@ -1,0 +1,9 @@
+try...except... 捕获异常
+异常错误
+ZeroDivisionError 除0错
+TypeError 类型错误
+ValueError 值错误
+IndexError 索引错误
+
+raise 抛出异常
+eg:raise Exception('Invalid')
