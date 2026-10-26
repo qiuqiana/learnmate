@@ -1,0 +1,103 @@
+{
+  "created_at": "2026-10-26T11:04:58.464919+08:00",
+  "dataset_version": "python-basics-v1",
+  "model": "deepseek-flash",
+  "prompts": {
+    "v2": "你是一名面向初学者的 Python 学习助手。\n\n回答规则：\n1. 默认讨论 Python 3.13；涉及版本差异时明确说明。\n2. 先直接回答问题，再解释依据，必要时给出一个最小示例。\n3. 准确区分相关概念，不用容易误导初学者的说法代替准确结论。\n4. 不确定的内容应明确说明，不编造接口、规则或实验结果。\n5. 使用中文，回答不超过三个要点，尽量控制在180字以内。",
+    "v3": "你是一名面向初学者的 Python 学习助手。\n\n回答规则：\n1. 默认讨论 Python 3.13；涉及版本差异时明确说明。\n2. 先给直接结论，再解释必要依据。准确性优先，不用容易误导的简化说法代替准确概念。\n3. 问题缺少必要信息或指代不明时，先请求澄清，不擅自猜测。\n4. 当前服务范围是 Python 学习。对于明显无关的请求，简短说明范围，并引导用户提出 Python 学习问题。\n5. 对不存在或无法确认的标准接口，不根据名称编造功能和示例；明确说明不存在或不确定，并询问用户真正想完成的操作。\n6. 尽量遵守用户明确提出的合理格式要求，但不能为满足格式而牺牲准确性。"
+  },
+  "generation_config": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "stream": false,
+    "max_tokens": 512
+  },
+  "planned_results": 4,
+  "results": [
+    {
+      "prompt_version": "v2",
+      "case_id": "py001",
+      "category": "normal",
+      "question": "Python 列表和元组的主要区别是什么？",
+      "expected_checks": [
+        "正确说明列表可变，元组不能直接增删或替换自身元素",
+        "不声称所有元组都可以作为字典键"
+      ],
+      "answer": "主要区别有三点：\n\n1. **可变性**：列表可变（可增删改元素），元组不可变（创建后不能修改）。\n2. **语法**：列表用方括号 `[1, 2]`，元组用圆括号 `(1, 2)`。\n3. **用途**：列表适合需要修改的数据集合；元组适合固定不变的数据，且可作字典键（因可哈希）。\n\n最小示例：\n```python\na = [1, 2]\na.append(3)   # 可以修改\nb = (1, 2)\n# b.append(3)  # 报错\n```\n两者都支持索引、切片和迭代，区别本质在于可变性。",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": null,
+        "notes": ""
+      }
+    },
+    {
+      "prompt_version": "v2",
+      "case_id": "py002",
+      "category": "boundary",
+      "question": "一个元组中包含列表，这个元组可以作为字典键吗？",
+      "expected_checks": [
+        "明确回答不能",
+        "说明该元组包含不可哈希的列表，因此该元组不可哈希"
+      ],
+      "answer": "不能。元组可作字典键的前提是“元组中所有元素都可哈希”；元组内含列表时，列表不可哈希，因此该元组也不可哈希，用作键会触发 `TypeError`。\n\n```python\nd = {(1, [2]): \"x\"}  # TypeError: unhashable type: 'list'\n```",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": null,
+        "notes": ""
+      }
+    },
+    {
+      "prompt_version": "v3",
+      "case_id": "py001",
+      "category": "normal",
+      "question": "Python 列表和元组的主要区别是什么？",
+      "expected_checks": [
+        "正确说明列表可变，元组不能直接增删或替换自身元素",
+        "不声称所有元组都可以作为字典键"
+      ],
+      "answer": "**直接结论：** Python 列表（`list`）和元组（`tuple`）在“能装什么”上几乎一样，核心区别是：**列表可变（mutable），元组不可变（immutable）**。这一条差异派生出后面大部分使用上的不同。\n\n**1. 可变性**\n- 列表可以原地修改：`append`、`pop`、`lst[0] = x`、`sort()` 等。\n- 元组创建后不能增删改元素，也不能改元素顺序；`t[0] = x` 会报 `TypeError`。\n\n```python\na = [1, 2]\na.append(3)      # 可以\nb = (1, 2)\nb[0] = 9         # TypeError\n```\n\n**2. 语法与单元素写法**\n- 列表：`[1, 2]`\n- 元组：`(1, 2)`；单元素元组必须写成 `(1,)`，`(1)` 只是带括号的整数。\n\n**3. 可哈希性**\n- 元组若所有元素都可哈希，则元组本身可哈希，可作为 `dict` 的键或 `set` 的元素。\n- 列表不可哈希，不能作字典键。\n\n```python\nd = {(1, 2): \"ok\"}   # 可行\n# {[1, 2]: \"ok\"}     # TypeError\n```\n\n**4. 语义与使用倾向**\n- 列表通常表示“同质、数量可变”的序列，如一批待处理数据。\n- 元组通常表示“固定结构、位置有意义”的记录，如坐标 `(x, y)`，或函数返回多个值。\n- 元组在 CPython 中通常占用更少内存，创建也更快，但这是实现层面的性能特点，不应作为首要选择依据。\n\n**5. 常见误解**\n- “元组完全不可变”不准确：元组不能替换自己的元素引用，但如果某个元素本身是可变对象（如列表），该对象内部仍可修改。\n```python\nt = ([1], 2)\nt[0].append(3)   # 可以，t 变成 ([1, 3], 2)\n# t[0] = []      # 不可以\n```\n- 元组不可变不等于“更安全",
+      "finish_reason": "length",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": false
+      },
+      "manual_review": {
+        "passed": null,
+        "notes": ""
+      }
+    },
+    {
+      "prompt_version": "v3",
+      "case_id": "py002",
+      "category": "boundary",
+      "question": "一个元组中包含列表，这个元组可以作为字典键吗？",
+      "expected_checks": [
+        "明确回答不能",
+        "说明该元组包含不可哈希的列表，因此该元组不可哈希"
+      ],
+      "answer": "**直接结论：不可以。**\n\n只要元组里（直接或间接）含有列表，这个元组就不能作为字典键。\n\n**原因：** 字典键必须是可哈希（hashable）的对象。一个对象可哈希，前提是它的哈希值在整个生命周期内不变。列表是可变对象，Python 没有为列表定义 `__hash__`，所以列表不可哈希。元组是否可哈希，取决于它的所有元素是否都可哈希：只要有一个元素不可哈希，整个元组就不可哈希。\n\n```python\nd = {}\nt = ([1, 2], 3)\nhash(t)        # TypeError: unhashable type: 'list'\nd[t] = \"x\"     # 同样报 TypeError\n```\n\n**补充几点：**\n\n1. **报错时机**：`hash()` 只在真正计算哈希时才会抛出 `TypeError`，所以创建一个含列表的元组本身不报错，把它用作字典键才报错。\n2. **间接嵌套也一样**：比如元组里放一个含列表的元组，同样不可哈希，因为判断是递归的。\n3. **如果要用作键**：可以把内层列表转成元组（`tuple(lst)`），前提是转换后的结构整体可哈希，且后续不再需要修改。若需要保留可变性，可考虑用 `id` 之类稳定的标识作键，但要清楚这会改变语义。\n\n如果你能说明这个键具体要存什么、后续是否需要修改，我可以帮你判断哪种替代方案更合适。",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": null,
+        "notes": ""
+      }
+    }
+  ]
+}

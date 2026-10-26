@@ -30,26 +30,31 @@ class EvalDataset(BaseModel):
     version: str = Field(min_length=1)
     cases: list[EvalCase] = Field(min_length=1)
 
-def main():
+def load_dataset():
     dataset_file = (
         Path(__file__).resolve().parent / "evals" / "python_cases.json"
     )
 
+    raw_text = dataset_file.read_text(encoding="utf-8")
+    dataset = EvalDataset.model_validate_json(raw_text)
+
+    seen_ids = []
+
+    for case in dataset.cases:
+        if case.case_id in seen_ids:
+            raise ValueError(f"案例编号重复：{case.case_id}")
+
+        seen_ids.append(case.case_id)
+
+        for check in case.expected_checks:
+            if check.strip() == "":
+                raise ValueError(f"{case.case_id}存在空白检查点。")
+
+    return dataset
+
+def main():
     try:
-        raw_text = dataset_file.read_text(encoding="utf-8")
-        dataset = EvalDataset.model_validate_json(raw_text)
-
-        seen_ids = []
-
-        for case in dataset.cases:
-            if case.case_id in seen_ids:
-                raise ValueError(f"案例编号重复：{case.case_id}")
-
-            seen_ids.append(case.case_id)
-
-            for check in case.expected_checks:
-                if check.strip() == "":
-                    raise ValueError(f"{case.case_id}存在空白检查点。")
+        dataset = load_dataset()
     except (OSError,ValueError) as error:
         print("评测集检查失败：")
         print(error)
@@ -61,7 +66,7 @@ def main():
 
     for case in dataset.cases:
         print(f"-{case.case_id} | {case.category} | \n{len(case.expected_checks)} 个检查点")
-        print("  问题  ",case.question)
+        print("  问题：",case.question)
 
 if __name__ == "__main__":
     main()

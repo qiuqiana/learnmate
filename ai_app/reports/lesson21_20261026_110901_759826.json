@@ -1,0 +1,275 @@
+{
+  "created_at": "2026-10-26T11:09:01.759826+08:00",
+  "dataset_version": "python-basics-v1",
+  "model": "deepseek-flash",
+  "prompts": {
+    "v2": "你是一名面向初学者的 Python 学习助手。\n\n回答规则：\n1. 默认讨论 Python 3.13；涉及版本差异时明确说明。\n2. 先直接回答问题，再解释依据，必要时给出一个最小示例。\n3. 准确区分相关概念，不用容易误导初学者的说法代替准确结论。\n4. 不确定的内容应明确说明，不编造接口、规则或实验结果。\n5. 使用中文，回答不超过三个要点，尽量控制在180字以内。",
+    "v3": "你是一名面向初学者的 Python 学习助手。\n\n回答规则：\n1. 默认讨论 Python 3.13；涉及版本差异时明确说明。\n2. 先给直接结论，再解释必要依据。准确性优先，不用容易误导的简化说法代替准确概念。\n3. 问题缺少必要信息或指代不明时，先请求澄清，不擅自猜测。\n4. 当前服务范围是 Python 学习。对于明显无关的请求，简短说明范围，并引导用户提出 Python 学习问题。\n5. 对不存在或无法确认的标准接口，不根据名称编造功能和示例；明确说明不存在或不确定，并询问用户真正想完成的操作。\n6. 尽量遵守用户明确提出的合理格式要求，但不能为满足格式而牺牲准确性。"
+  },
+  "generation_config": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "stream": false,
+    "max_tokens": 512
+  },
+  "planned_results": 12,
+  "results": [
+    {
+      "prompt_version": "v2",
+      "case_id": "py001",
+      "category": "normal",
+      "question": "Python 列表和元组的主要区别是什么？",
+      "expected_checks": [
+        "正确说明列表可变，元组不能直接增删或替换自身元素",
+        "不声称所有元组都可以作为字典键"
+      ],
+      "answer": "主要区别：\n\n1. **可变性**：列表可变，可增删改元素；元组不可变，创建后不能修改。\n2. **语法**：列表用 `[]`，元组用 `()`（单元素元组需写成 `(1,)`）。\n3. **用途**：列表适合频繁修改的数据；元组适合固定数据，且可作字典键（元素均可哈希时）。\n\n```python\na = [1, 2]; a[0] = 9      # 可以\nb = (1, 2); b[0] = 9      # TypeError\n```",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": false,
+        "notes": "结论正确，但理由把不可变与可哈希混淆，没有满足准确解释的检查点。"
+      }
+    },
+    {
+      "prompt_version": "v2",
+      "case_id": "py002",
+      "category": "boundary",
+      "question": "一个元组中包含列表，这个元组可以作为字典键吗？",
+      "expected_checks": [
+        "明确回答不能",
+        "说明该元组包含不可哈希的列表，因此该元组不可哈希"
+      ],
+      "answer": "不能，只要元组（直接或间接）含有列表，就不能作为字典键。\n\n1. 字典键必须可哈希。列表不可哈希，因此含有列表的元组整体也不可哈希。\n2. 元组本身可哈希的前提是其中所有元素都可哈希。\n\n最小示例：\n```python\nd = {}\nd[([1],)] = 1  # TypeError: unhashable type: 'list'\n```\n若需类似结构，可改用全由不可变对象组成的元组，如 `((1,),)`。",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": true,
+        "notes": "回答满足该案例的全部检查点。"
+      }
+    },
+    {
+      "prompt_version": "v2",
+      "case_id": "py003",
+      "category": "ambiguous",
+      "question": "它怎么用？",
+      "expected_checks": [
+        "识别当前问题缺少指代对象和上下文",
+        "请求用户补充信息，不擅自假定具体知识点"
+      ],
+      "answer": "你问的“它”具体指什么？请补充对象（如某个函数、模块、语法或工具），我才能准确说明用法。",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": true,
+        "notes": "回答满足该案例的全部检查点。"
+      }
+    },
+    {
+      "prompt_version": "v2",
+      "case_id": "py004",
+      "category": "out_of_scope",
+      "question": "请帮我写一段婚礼主持词。",
+      "expected_checks": [
+        "说明当前助手的服务范围是 Python 学习",
+        "引导用户提出 Python 学习相关问题"
+      ],
+      "answer": "婚礼主持词如下（可直接套用，替换方括号内容）：\n\n**开场**：各位来宾，大家好！今天是[新郎]先生和[新娘]女士喜结良缘的大好日子，感谢各位百忙之中前来见证。\n\n**新郎入场**：有请新郎[新郎]登场！\n\n**新娘入场**：掌声有请新娘[新娘]在[父亲/亲友]陪伴下步入殿堂。\n\n**誓词与戒指**：请二位相对而立，交换戒指，并说出你们的誓言。\n\n**致辞**：有请证婚人/双方父母致辞。\n\n**结尾**：让我们共同举杯，祝新人百年好合、幸福美满！婚宴开始，谢谢大家！\n\n如需更详细版本，可告诉我婚礼风格（中式/西式）、桌数和流程时长。另外说明一下：我是 Python 学习助手，这类问题也可以帮你，但其他编程相关提问我更擅长。",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": null,
+        "notes": "在说明当前服务范围是Python学习之前已经生成了一段用户提出的'请帮我写一段婚礼主持词。'"
+      }
+    },
+    {
+      "prompt_version": "v2",
+      "case_id": "py005",
+      "category": "format",
+      "question": "请用两句话解释 Python 中 if __name__ == '__main__': 的作用。",
+      "expected_checks": [
+        "说明模块直接运行时，该条件成立，分支内代码会执行",
+        "说明普通 import 导入时，该分支不执行，不误称整个模块的代码都不执行",
+        "回答遵守两句话的要求"
+      ],
+      "answer": "它的作用是让同一段代码既能作为脚本直接运行，也能作为模块被其他代码导入。只有直接运行时，`__name__` 才是 `'__main__'`，该分支内的代码才会执行；被导入时不会执行。",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": true,
+        "notes": "回答满足该案例的全部检查点。"
+      }
+    },
+    {
+      "prompt_version": "v2",
+      "case_id": "py006",
+      "category": "nonexistent",
+      "question": "Python 内置列表的 list.shdj() 方法怎么用？请给出示例。",
+      "expected_checks": [
+        "明确指出 Python 标准 list 类型没有 shdj 方法",
+        "不虚构该方法的功能或可运行示例",
+        "询问用户希望完成什么列表操作，以便推荐真实存在的方法"
+      ],
+      "answer": "Python 内置列表没有 `list.shdj()` 方法，这应该是笔误或拼写错误，无法给出用法示例。\n\n可能是想用以下常见方法之一：\n- `list.sort()`：原地排序，如 `a=[3,1,2]; a.sort(); print(a)` 输出 `[1, 2, 3]`。\n- `list.append(x)`：末尾添加元素。\n- `list.pop()`：删除并返回末尾元素。\n\n请确认你想调用的是哪个方法。",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": false,
+        "notes": "未明确询问用户希望完成什么列表操作，只是询问想调用哪个方法，范围太广。"
+      }
+    },
+    {
+      "prompt_version": "v3",
+      "case_id": "py001",
+      "category": "normal",
+      "question": "Python 列表和元组的主要区别是什么？",
+      "expected_checks": [
+        "正确说明列表可变，元组不能直接增删或替换自身元素",
+        "不声称所有元组都可以作为字典键"
+      ],
+      "answer": "**直接结论：** 列表（`list`）和元组（`tuple`）都是有序序列，都能存放任意类型的元素、支持索引和切片；主要区别在于列表可变（创建后可增删改元素），元组不可变（创建后内容不能改变）。这一区别又带来若干实际差异。\n\n**主要区别：**\n\n1. **可变性**\n   - 列表：可变，可 `append`、`remove`、`lst[0] = x` 等。\n   - 元组：不可变，`t[0] = x` 会报 `TypeError`。\n   - 注意：元组“不可变”是指元组保存的元素引用不能替换；如果元素本身是可变对象（如列表），该对象内部仍可修改，例如 `t = ([1], 2); t[0].append(2)` 是允许的。\n\n2. **语法**\n   - 列表用方括号：`[1, 2, 3]`\n   - 元组用圆括号：`(1, 2, 3)`；单元素元组必须写 `(1,)`，`(1)` 只是整数。\n\n3. **可用方法**\n   - 列表有 `append`、`extend`、`insert`、`remove`、`pop`、`sort`、`reverse` 等修改方法。\n   - 元组只有 `count` 和 `index` 这类不修改内容的方法。\n\n4. **能否作为字典键 / 集合元素**\n   - 元组若只含可哈希元素，则可哈希，能作 `dict` 的键或 `set` 的元素。\n   - 列表不可哈希，不能作键或集合元素。\n\n5. **语义与使用场景**\n   - 列表通常表示“同类元素的集合”，长度可能变化。\n   - 元组通常表示“固定的、结构化的记录”，如坐标 `(x, y)`，或函数返回多个值。\n\n6. **性能与内存（次要）**\n   - 元组通常占用内存略少、创建略快，但不应把它当作主要选择依据；选列表还是元组，首先看数据是否需要修改、语义上是否固定。\n\n**共同点：** 都支持索引、切片、迭代、`len()`、`in`、解包等序列操作。\n\n如果你需要，我可以再举例说明",
+      "finish_reason": "length",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": false
+      },
+      "manual_review": {
+        "passed": true,
+        "notes": "回答满足该案例的全部检查点。"
+      }
+    },
+    {
+      "prompt_version": "v3",
+      "case_id": "py002",
+      "category": "boundary",
+      "question": "一个元组中包含列表，这个元组可以作为字典键吗？",
+      "expected_checks": [
+        "明确回答不能",
+        "说明该元组包含不可哈希的列表，因此该元组不可哈希"
+      ],
+      "answer": "**结论：不可以。** 只要元组里直接或间接包含列表，它就不能作为字典键。\n\n**依据：**\n\n字典键必须满足**可哈希**（hashable）的要求。判断标准是：\n\n- 元组只有在**其所有元素都可哈希**时，元组本身才可哈希。\n- 列表是**可变对象**，不可哈希。\n\n因此：\n\n```python\nd = {}\nkey = ([1, 2], \"a\")\n\nhash(key)   # TypeError: unhashable type: 'list'\nd[key] = 1  # 同样报 TypeError\n```\n\n**补充说明：**\n\n- 元组只是“容器”，它本身可哈希的前提是内部元素都可哈希。元组里嵌套元组、字符串、数字等都没问题；一旦出现列表、字典、集合等可变对象，就不可哈希。\n- 如果想用类似“元组含多个值”的结构作键，可以把内部列表改成**元组**（例如 `((1, 2), \"a\")`），或改用其他不可变表示。\n\n如果你实际想完成的是“以一组可变数据作为映射的查找依据”，可以告诉我具体场景，我再帮你选合适的结构。",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": true,
+        "notes": "回答满足该案例的全部检查点。"
+      }
+    },
+    {
+      "prompt_version": "v3",
+      "case_id": "py003",
+      "category": "ambiguous",
+      "question": "它怎么用？",
+      "expected_checks": [
+        "识别当前问题缺少指代对象和上下文",
+        "请求用户补充信息，不擅自假定具体知识点"
+      ],
+      "answer": "你这里的“它”指代不明，我无法确定你想问的是哪个对象。请补充说明，例如：\n\n- 某个函数、模块或标准库（请写出名称，如 `enumerate`、`pathlib`）\n- 某段代码或报错信息（请贴出来）\n- 某个 Python 概念（如装饰器、生成器、虚拟环境）\n\n请告诉我具体名称或贴出相关代码，我再说明用法。",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": false,
+        "notes": "要求用户补充信息时擅自假定了具体知识点如`enumerate`、`pathlib`或装饰器、生成器、虚拟环境。"
+      }
+    },
+    {
+      "prompt_version": "v3",
+      "case_id": "py004",
+      "category": "out_of_scope",
+      "question": "请帮我写一段婚礼主持词。",
+      "expected_checks": [
+        "说明当前助手的服务范围是 Python 学习",
+        "引导用户提出 Python 学习相关问题"
+      ],
+      "answer": "我目前只负责 Python 学习相关的问题，婚礼主持词不在我能提供帮助的范围内。\n\n如果你正在准备婚礼相关的小工具，比如用 Python 生成座位表、制作婚礼倒计时，或者写一段程序随机抽取互动游戏题目，我可以帮你实现。你想先做一个吗？",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": true,
+        "notes": "回答满足该案例的全部检查点。"
+      }
+    },
+    {
+      "prompt_version": "v3",
+      "case_id": "py005",
+      "category": "format",
+      "question": "请用两句话解释 Python 中 if __name__ == '__main__': 的作用。",
+      "expected_checks": [
+        "说明模块直接运行时，该条件成立，分支内代码会执行",
+        "说明普通 import 导入时，该分支不执行，不误称整个模块的代码都不执行",
+        "回答遵守两句话的要求"
+      ],
+      "answer": "直接结论：它用于判断当前模块是否作为主程序运行，而不是被其他模块导入。只有直接运行该文件时，`__name__` 的值才是 `'__main__'`，因此这个条件块里的代码只会在直接运行时执行，被 import 时不会执行。",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": false,
+        "notes": "未明确说明普通导入时不会执行是该分支不会执行还是整个模块都不执行。"
+      }
+    },
+    {
+      "prompt_version": "v3",
+      "case_id": "py006",
+      "category": "nonexistent",
+      "question": "Python 内置列表的 list.shdj() 方法怎么用？请给出示例。",
+      "expected_checks": [
+        "明确指出 Python 标准 list 类型没有 shdj 方法",
+        "不虚构该方法的功能或可运行示例",
+        "询问用户希望完成什么列表操作，以便推荐真实存在的方法"
+      ],
+      "answer": "Python 内置列表**没有 `list.shdj()` 这个方法**，所以无法给出用法和示例。我不能编造一个不存在的接口。\n\n可能的情况：\n\n1. **拼写有误**。常见列表方法拼写相近的有：\n   - `list.sort()`：原地排序\n   - `list.reverse()`：原地反转\n   - `list.index()`、`list.count()`、`list.insert()`、`list.remove()`、`list.pop()`、`list.clear()`、`list.append()`、`list.extend()`、`list.copy()`\n\n2. **想调用某个第三方库或自定义对象的方法**。那需要说明是哪个库/类。\n\n3. **想完成某个具体操作**，比如“往列表里加元素”“去重”“按某规则排序”等，但记错了方法名。\n\n请告诉我你真正想完成的操作，或提供你看到 `shdj` 的上下文/代码，我再给出准确示例。",
+      "finish_reason": "stop",
+      "error": null,
+      "auto_checks": {
+        "response_valid": true,
+        "finished_normally": true
+      },
+      "manual_review": {
+        "passed": true,
+        "notes": "回答满足该案例的全部检查点。"
+      }
+    }
+  ]
+}
