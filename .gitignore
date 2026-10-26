@@ -27,3 +27,6 @@ logs/
 
 #文档处理生成的数据
 /data/processed/
+
+# 本地模型缓存
+/.model_cache/
