@@ -82,13 +82,13 @@ def main():
             # 3. 将解析产生的警告列表“打碎”追加到总警告列表中
             warnings.extend(pdf_warnings)
         except(OSError,ValueError,PyPdfError) as error:
-            error.append(
+            errors.append(
                 {
                     "source":file_path.relative_to(source_directory).as_posix(),
                     "error":f"{type(error).__name__}:{error}"
                 }
             )
-
+        # 所有 PDF 处理完毕后，再统一保存和打印
         output_directory = project_directory / "data" / "processed"
         output_directory.mkdir(parents=True,exist_ok=True)
 
@@ -99,7 +99,7 @@ def main():
                 {
                     "documents":documents,
                     "errors":errors,
-                    "warning":warnings
+                    "warnings":warnings
                 },
                 file,
                 ensure_ascii= False,
@@ -118,7 +118,7 @@ def main():
             )
 
             if document['file_type'] == "pdf":
-                print(f"该页正文的前40个字符为：{document['text'][:40]}")
+                print("正文预览：",document["text"][:40])
 
         for error in errors:
             print("失败文件：", error["source"])
