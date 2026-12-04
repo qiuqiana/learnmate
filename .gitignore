@@ -30,3 +30,21 @@ logs/
 
 # 本地模型缓存
 /.model_cache/
+
+# 本地 Chroma 数据
+/data/chroma/
+
+# LearnMate 运行数据与测试临时目录
+/data/learnmate*/
+/data/test-runs/
+/.streamlit/secrets.toml
+/data/mysql-dev/
+/.local/
+/data/docker-app/
+/data/temp/
+
+# 所有 data 内容均可重建或属于本机业务数据，不提交数据库文件和密钥
+/data/
+
+# 所有 data 均为可再生成数据、个人记录或本机数据库，避免提交私钥/数据文件。
+/data/
