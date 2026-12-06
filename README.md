@@ -1,6 +1,6 @@
 # LearnMate：个人知识库与学习助手
 
-面向编程自学场景，支持个人资料问答、学习计划、学习记录和受约束的工具调用。完整应用从第二十五课开始整合，原来的课程练习和学习记录工具保留在原目录。
+面向编程自学场景，支持个人资料问答、学习计划、学习记录和受约束的工具调用。
 
 ## 首次运行（Windows，离线演示）
 
@@ -58,8 +58,6 @@ powershell -ExecutionPolicy Bypass -File .\scripts\start.ps1 ui
 
 `demo/live` 控制生成模型是否真正调用；`LEARNMATE_STORAGE` 控制业务存储；`LEARNMATE_EMBEDDING` 控制向量模型。这三个设置分开管理。
 
-本机配置保存在已忽略的 `.env`。验收环境使用专用 MySQL 账号、本地 BGE、Chroma 和 DeepSeek；已保存的真实调用结果见 `artifacts/live_acceptance.json`。密钥由使用者在本机配置，不写入代码或 Git。新克隆的仓库不包含原电脑的数据库、账号凭据或模型缓存。
-
 切换 `LEARNMATE_MODE=demo` 可禁用生成 API：问答展示检索原文，学习计划使用演示模板，任务助手使用规则路由。这与真实模型模式明确区分。
 
 需要真实生成时，在本机 `.env` 中设置：
@@ -111,8 +109,7 @@ DEEPSEEK_API_KEY=在本机填写自己的密钥
 .\.venv313\Scripts\python.exe -m scripts.acceptance
 ```
 
-这些命令可能更新 `artifacts` 中的报告。该目录已提交的文件是历史验收快照；提交新报告时应同时说明运行日期、模式及未执行项，不能混用不同环境的结果。
-
+这些命令可能更新 `artifacts` 中的报告。
 Windows 受限执行环境可能阻止 asyncio 创建本机套接字；若遇到这一情况，可在普通 PowerShell 终端重试。
 
 ## 评测边界
@@ -121,11 +118,13 @@ Windows 受限执行环境可能阻止 asyncio 创建本机套接字；若遇到
 
 基线检索存在无答案误召回，不能仅凭高来源召回率宣称系统已解决幻觉。正式问答仍需检查证据是否支持结论，重要知识点应回看原文。开发集上的参数选择也不能作为独立测试集成绩。
 
+后续打算学习软件测试的内容后建立新的测评集。
+
 ## 结构与学习资料
 
-`learnmate/` 是完整应用；`ai_app/` 是课程实验；`tests/` 是回归和集成测试；`evals/` 是固定评测题；`scripts/` 是启动与验收工具；`sql/` 是数据库查询练习；`artifacts/` 保存实际验证结果。
+`learnmate/` 是完整应用；`ai_app/` 是课程实验（前期学习所用，其实是懒得新建项目来写并且同一个项目里面遇到记不熟的地方容易找到之前用过的部分）；`tests/` 是回归和集成测试；`evals/` 是固定评测题；`scripts/` 是启动与验收工具；`sql/` 是数据库查询练习；`artifacts/` 保存实际验证结果。
 
-后续课程与实现对应关系见 [课程对应表](docs/lessons25-40.md)；其余说明见 [架构与恢复](docs/architecture.md)、[代码阅读指南](docs/code-guide.md)、[历史验收记录](docs/verification.md) 和 [项目经历参考](docs/resume.md)。
+其余说明见 [架构与恢复](docs/architecture.md)、[代码阅读指南](docs/code-guide.md)、[历史验收记录](docs/verification.md) 和 [项目经历参考](docs/resume.md)。
 
 ## Docker Compose
 
