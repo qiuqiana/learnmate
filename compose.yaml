@@ -1,0 +1,54 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?请配置 MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: learnmate
+      MYSQL_USER: learnmate
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请配置 MYSQL_PASSWORD}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -ulearnmate -e 'SELECT 1' learnmate"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  api:
+    build: .
+    environment:
+      LEARNMATE_MODE: ${LEARNMATE_MODE:-demo}
+      LEARNMATE_EMBEDDING: ${LEARNMATE_EMBEDDING:-hash}
+      LEARNMATE_STORAGE: mysql
+      DATABASE_URL: ${DOCKER_DATABASE_URL:?请配置 DOCKER_DATABASE_URL}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
+      LEARNMATE_API_TOKEN: ${LEARNMATE_API_TOKEN:-}
+      LEARNMATE_DATA_DIR: /app/data/runtime
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data/docker-app:/app/data
+      - ./.model_cache:/app/.model_cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  ui:
+    build: .
+    command: ["python", "-m", "streamlit", "run", "learnmate/ui.py", "--server.address=0.0.0.0", "--server.port=8501", "--browser.gatherUsageStats=false"]
+    environment:
+      LEARNMATE_API_BASE: http://api:8000
+      LEARNMATE_API_TOKEN: ${LEARNMATE_API_TOKEN:-}
+      STREAMLIT_SERVER_HEADLESS: "true"
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  mysql_data:
