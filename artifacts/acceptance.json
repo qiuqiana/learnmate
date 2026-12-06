@@ -1,0 +1,133 @@
+{
+  "health": {
+    "status": "ok",
+    "mode": "demo",
+    "embedding": "bge",
+    "storage": "mysql",
+    "single_workspace": true
+  },
+  "imported": [
+    {
+      "source": "practice__python_errors.txt",
+      "chunks": 1
+    },
+    {
+      "source": "python_containers.md",
+      "chunks": 1
+    },
+    {
+      "source": "python_functions.txt",
+      "chunks": 1
+    },
+    {
+      "source": "python_notes.pdf",
+      "chunks": 2
+    }
+  ],
+  "rejected": [
+    {
+      "source": "blank.txt",
+      "error": "文件不能为空且不能超过 10 MB"
+    }
+  ],
+  "question": "函数没有显式返回值时返回什么？",
+  "answer": {
+    "session_id": "1787f3c6-d563-4217-bc94-de3fbe8fcf76",
+    "answer": "【离线演示：以下是资料摘录，未调用大模型】\n\n[S1] Python 函数\n函数可以通过参数接收数据，并通过 return 返回结果。\n函数没有显式返回值时，返回 None。\n\n[S2] Python 函数复习\n\n使用 def 定义函数，可以通过参数接收数据。\n\nreturn 用于结束当前函数调用，并把结果返回给调用方。\n函数没有显式返回值时，返回 None。\n\nprint 用于输出信息，print 函数本身的返回值是 None。\n\n[S3] try...except... 捕获异常\n异常错误\nZeroDivisionError 除0错\nTypeError 类型错误\nValueError 值错误\nIndexError 索引错误\n\nraise 抛出异常\neg:raise Exception('Invalid')\n\n[S4] # Python 容器复习\n\n## 列表\n\n列表是一种有序、可变的序列，支持索引、切片和增删改操作。\n\n## 元组\n\n元组不能直接增删或替换自身元素。\n如果元组包含列表，列表内部仍然可以修改。\n\n## 字典\n\nPython 3.7 起，字典保证保留插入顺序。\n字典的键必须可哈希。\n元组只有在所有元素都可哈希时，才能作为字典键。",
+    "citations": [
+      {
+        "label": "S1",
+        "chunk_id": "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "text": "Python 函数\n函数可以通过参数接收数据，并通过 return 返回结果。\n函数没有显式返回值时，返回 None。",
+        "page_number": 1,
+        "chunk_index": 1,
+        "source_content_hash": "ce5d2507645fab0c05a65babb2fbe30fbc57705543cd8fd3074945cb7120fdfb",
+        "start_char": 0,
+        "document_id": "3d12d78c46a0c765cf1d3c91d85e1918a915f6a2e3a9de938976a41ba9832ff1",
+        "end_char": 59,
+        "file_type": "pdf",
+        "source": "python_notes.pdf",
+        "cosine_similarity": 0.7103267908096313,
+        "bm25_score": 56.109555973423014,
+        "rrf_score": 0.03278688524590164
+      },
+      {
+        "label": "S2",
+        "chunk_id": "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "text": "Python 函数复习\n\n使用 def 定义函数，可以通过参数接收数据。\n\nreturn 用于结束当前函数调用，并把结果返回给调用方。\n函数没有显式返回值时，返回 None。\n\nprint 用于输出信息，print 函数本身的返回值是 None。",
+        "document_id": "73d7249f34f4819d83134d927b6dfb533a22da16794e9e975446c8fd7f10ae51",
+        "file_type": "txt",
+        "source": "python_functions.txt",
+        "source_content_hash": "15e8c444b8ad4e5ca41ae4649d7700abcc1a38d243234be59d28d8d538adbaa0",
+        "start_char": 0,
+        "chunk_index": 1,
+        "end_char": 123,
+        "cosine_similarity": 0.6480317115783691,
+        "bm25_score": 52.13149637807938,
+        "rrf_score": 0.03225806451612903
+      },
+      {
+        "label": "S3",
+        "chunk_id": "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "text": "try...except... 捕获异常\n异常错误\nZeroDivisionError 除0错\nTypeError 类型错误\nValueError 值错误\nIndexError 索引错误\n\nraise 抛出异常\neg:raise Exception('Invalid')",
+        "source_content_hash": "9f3ab3b25859ece532f969fd725056a8e29c7aaeaa1ff703db1d37a833cb7f7a",
+        "end_char": 135,
+        "start_char": 0,
+        "chunk_index": 1,
+        "source": "practice__python_errors.txt",
+        "file_type": "txt",
+        "document_id": "ca4377433b12f84b2c157b2b0818f93cf3746e03bb526347ace7e8e83572d228",
+        "cosine_similarity": 0.4640315771102905,
+        "bm25_score": 23.154800573451546,
+        "rrf_score": 0.03149801587301587
+      },
+      {
+        "label": "S4",
+        "chunk_id": "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "text": "# Python 容器复习\n\n## 列表\n\n列表是一种有序、可变的序列，支持索引、切片和增删改操作。\n\n## 元组\n\n元组不能直接增删或替换自身元素。\n如果元组包含列表，列表内部仍然可以修改。\n\n## 字典\n\nPython 3.7 起，字典保证保留插入顺序。\n字典的键必须可哈希。\n元组只有在所有元素都可哈希时，才能作为字典键。",
+        "chunk_index": 1,
+        "end_char": 164,
+        "document_id": "c686545f80856b13aa41a4b98d88ed10edda2940ec5406a4f2658f76855668fc",
+        "source": "python_containers.md",
+        "source_content_hash": "eb88a57c08104aead77fda2e11905d3a558ef68f7af3a02a7dc4048978bcddd8",
+        "file_type": "md",
+        "start_char": 0,
+        "cosine_similarity": 0.4398201107978821,
+        "bm25_score": 22.766689725033768,
+        "rrf_score": 0.031009615384615385
+      }
+    ],
+    "citation_ids_valid": false,
+    "facts_verified": false,
+    "mode": "demo",
+    "usage": {}
+  },
+  "plan_confirmation_idempotent": true,
+  "statistics": {
+    "record_count": 1,
+    "total_minutes": 30,
+    "total_hours": 0.5,
+    "by_topic": {
+      "演示：Python函数": 30
+    }
+  },
+  "agent": {
+    "answer": "离线演示：已按规则调用工具。写入提议需要在待确认区确认。",
+    "mode": "demo",
+    "steps": [
+      {
+        "tool": "study_statistics",
+        "result": {
+          "record_count": 1,
+          "total_minutes": 30,
+          "total_hours": 0.5,
+          "by_topic": {
+            "演示：Python函数": 30
+          }
+        }
+      }
+    ],
+    "pending_actions": []
+  },
+  "paid_model_calls": 0
+}

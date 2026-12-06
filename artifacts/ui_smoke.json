@@ -1,0 +1,20 @@
+{
+  "api": {
+    "status": "ok",
+    "mode": "live",
+    "embedding": "bge",
+    "storage": "mysql",
+    "single_workspace": true
+  },
+  "ui_health": "ok",
+  "tabs": [
+    "资料问答",
+    "知识库",
+    "学习计划",
+    "学习记录",
+    "任务助手",
+    "待确认"
+  ],
+  "exceptions": [],
+  "status": "passed"
+}

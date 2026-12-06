@@ -1,0 +1,2448 @@
+{
+  "dataset_version": "learnmate-retrieval-v1.1",
+  "cases": 36,
+  "model_warmup_seconds": 13.62007309999899,
+  "mode": "live",
+  "embedding": "bge",
+  "note": "按来源标注的检索指标，不是片段级召回率或回答准确率；hash 为演示特征，不是 BGE。",
+  "created_at": "2026-11-30T07:40:07.515756+00:00",
+  "summary": {
+    "vector": {
+      "source_recall_at_3": 1.0,
+      "source_mrr_at_3": 0.9285714285714286,
+      "no_answer_false_hit_rate": 0.875,
+      "mean_seconds": 0.013812947222403536,
+      "p95_seconds": 0.015360599998530233
+    },
+    "keyword": {
+      "source_recall_at_3": 1.0,
+      "source_mrr_at_3": 0.9464285714285714,
+      "no_answer_false_hit_rate": 0.75,
+      "mean_seconds": 0.003281119444283023,
+      "p95_seconds": 0.004548199998680502
+    },
+    "hybrid": {
+      "source_recall_at_3": 1.0,
+      "source_mrr_at_3": 0.9107142857142857,
+      "no_answer_false_hit_rate": 1.0,
+      "mean_seconds": 0.014988247222289728,
+      "p95_seconds": 0.01621099999829312
+    }
+  },
+  "results": [
+    {
+      "case_id": "r001",
+      "strategy": "vector",
+      "question": "Python 如何使用 def 定义函数？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.013958700001239777,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r002",
+      "strategy": "vector",
+      "question": "函数没有显式返回值时返回什么？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.014454600001045037,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r003",
+      "strategy": "vector",
+      "question": "return 在函数中有什么作用？",
+      "expected_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.012769799999659881,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r004",
+      "strategy": "vector",
+      "question": "print 的返回值是什么？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.01401379999879282,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r005",
+      "strategy": "vector",
+      "question": "函数通过什么接收外部数据？",
+      "expected_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_functions.txt",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.013884899999538902,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r006",
+      "strategy": "vector",
+      "question": "如何把计算结果交还给调用函数的代码？",
+      "expected_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.013538100000005215,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r007",
+      "strategy": "vector",
+      "question": "没有写 return 的函数会返回 None 吗？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.013985300000058487,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r008",
+      "strategy": "vector",
+      "question": "输出信息和返回函数结果有什么区别？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.012806099999579601,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r009",
+      "strategy": "vector",
+      "question": "结束当前函数调用可以使用哪个关键字？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.013308300000062445,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r010",
+      "strategy": "vector",
+      "question": "函数的参数用于什么？",
+      "expected_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.013146900000720052,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r011",
+      "strategy": "vector",
+      "question": "print 输出了文字后得到的返回值是 None 还是文字？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.015028600002551684,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r012",
+      "strategy": "vector",
+      "question": "在哪里能找到函数返回值和 print 的复习笔记？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.014639199998782715,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r013",
+      "strategy": "vector",
+      "question": "Python 列表可以增删改吗？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf",
+        "python_functions.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276"
+      ],
+      "elapsed_seconds": 0.011947999999392778,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r014",
+      "strategy": "vector",
+      "question": "列表是否有序且可变？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf",
+        "python_functions.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276"
+      ],
+      "elapsed_seconds": 0.013065899998764507,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r015",
+      "strategy": "vector",
+      "question": "元组可以直接替换自身元素吗？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.012959200001205318,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r016",
+      "strategy": "vector",
+      "question": "元组里面包含列表时能修改列表内部吗？",
+      "expected_sources": [
+        "python_containers.md"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.013556800000515068,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r017",
+      "strategy": "vector",
+      "question": "字典的键必须满足什么条件？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.014097600000241073,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r018",
+      "strategy": "vector",
+      "question": "什么情况下元组可以作为字典键？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "python_functions.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276"
+      ],
+      "elapsed_seconds": 0.012017100001685321,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r019",
+      "strategy": "vector",
+      "question": "从哪个 Python 版本开始字典保证保留插入顺序？",
+      "expected_sources": [
+        "python_containers.md"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf",
+        "python_functions.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276"
+      ],
+      "elapsed_seconds": 0.014152899999317015,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r020",
+      "strategy": "vector",
+      "question": "列表支持索引和切片吗？",
+      "expected_sources": [
+        "python_containers.md"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "practice__python_errors.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.014368500000273343,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r021",
+      "strategy": "vector",
+      "question": "元组不能增删元素，是否说明内部列表也不能改？",
+      "expected_sources": [
+        "python_containers.md"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.01439089999985299,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r022",
+      "strategy": "vector",
+      "question": "含有不可哈希元素的元组能当字典键吗？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.014403799999854527,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r023",
+      "strategy": "vector",
+      "question": "如何在 Python 中主动抛出异常？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "practice__python_errors.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.01242650000131107,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r024",
+      "strategy": "vector",
+      "question": "try except 用于什么？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.013161700000637211,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r025",
+      "strategy": "vector",
+      "question": "ZeroDivisionError 表示哪类错误？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.013606600001367042,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r026",
+      "strategy": "vector",
+      "question": "TypeError 和 ValueError 分别是什么错误？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.013750700003583916,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r027",
+      "strategy": "vector",
+      "question": "IndexError 是索引错误吗？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.014141600000584731,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r028",
+      "strategy": "vector",
+      "question": "raise Exception('Invalid') 表达什么意思？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_functions.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276"
+      ],
+      "elapsed_seconds": 0.01506359999984852,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r029",
+      "strategy": "vector",
+      "question": "法国可颂的烘焙温度是多少？",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "retrieved_chunk_ids": [],
+      "elapsed_seconds": 0.013339599998289486,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r030",
+      "strategy": "vector",
+      "question": "MySQL 覆盖索引如何优化？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.013447199999063741,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r031",
+      "strategy": "vector",
+      "question": "Docker 镜像多阶段构建怎么写？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.013703000000532484,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r032",
+      "strategy": "vector",
+      "question": "FastAPI 中间件的执行顺序是什么？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.013983099997858517,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r033",
+      "strategy": "vector",
+      "question": "Redis 哨兵如何选举主节点？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "practice__python_errors.txt",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.014582600000721868,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r034",
+      "strategy": "vector",
+      "question": "请给出 Linux 内核调度算法的资料依据。",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "practice__python_errors.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.015360599998530233,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r035",
+      "strategy": "vector",
+      "question": "这些资料是否讲解了 Java 的垃圾回收器？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.013780700002826052,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r036",
+      "strategy": "vector",
+      "question": "如何使用这些资料没有介绍的 asyncio.TaskGroup？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_notes.pdf",
+        "python_functions.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276"
+      ],
+      "elapsed_seconds": 0.01642359999823384,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r001",
+      "strategy": "keyword",
+      "question": "Python 如何使用 def 定义函数？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.0045006000000284985,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r002",
+      "strategy": "keyword",
+      "question": "函数没有显式返回值时返回什么？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_functions.txt",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.0029879000030632596,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r003",
+      "strategy": "keyword",
+      "question": "return 在函数中有什么作用？",
+      "expected_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.00211719999788329,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r004",
+      "strategy": "keyword",
+      "question": "print 的返回值是什么？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.0026698000001488253,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r005",
+      "strategy": "keyword",
+      "question": "函数通过什么接收外部数据？",
+      "expected_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_functions.txt",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.004548199998680502,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r006",
+      "strategy": "keyword",
+      "question": "如何把计算结果交还给调用函数的代码？",
+      "expected_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.0034319000005780254,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r007",
+      "strategy": "keyword",
+      "question": "没有写 return 的函数会返回 None 吗？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_functions.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276"
+      ],
+      "elapsed_seconds": 0.0034144000019296072,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r008",
+      "strategy": "keyword",
+      "question": "输出信息和返回函数结果有什么区别？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.003918200000043726,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r009",
+      "strategy": "keyword",
+      "question": "结束当前函数调用可以使用哪个关键字？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.0027770999986387324,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r010",
+      "strategy": "keyword",
+      "question": "函数的参数用于什么？",
+      "expected_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.0029334999999264255,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r011",
+      "strategy": "keyword",
+      "question": "print 输出了文字后得到的返回值是 None 还是文字？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.003876399998262059,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r012",
+      "strategy": "keyword",
+      "question": "在哪里能找到函数返回值和 print 的复习笔记？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.0035462000014376827,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r013",
+      "strategy": "keyword",
+      "question": "Python 列表可以增删改吗？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.003695699997479096,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r014",
+      "strategy": "keyword",
+      "question": "列表是否有序且可变？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.0027278999987174757,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r015",
+      "strategy": "keyword",
+      "question": "元组可以直接替换自身元素吗？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.003296400002000155,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r016",
+      "strategy": "keyword",
+      "question": "元组里面包含列表时能修改列表内部吗？",
+      "expected_sources": [
+        "python_containers.md"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.003290299999207491,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r017",
+      "strategy": "keyword",
+      "question": "字典的键必须满足什么条件？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.004173400000581751,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r018",
+      "strategy": "keyword",
+      "question": "什么情况下元组可以作为字典键？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.004565999999613268,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r019",
+      "strategy": "keyword",
+      "question": "从哪个 Python 版本开始字典保证保留插入顺序？",
+      "expected_sources": [
+        "python_containers.md"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf",
+        "python_functions.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276"
+      ],
+      "elapsed_seconds": 0.0033081999972637277,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r020",
+      "strategy": "keyword",
+      "question": "列表支持索引和切片吗？",
+      "expected_sources": [
+        "python_containers.md"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "practice__python_errors.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.0031841999989410397,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r021",
+      "strategy": "keyword",
+      "question": "元组不能增删元素，是否说明内部列表也不能改？",
+      "expected_sources": [
+        "python_containers.md"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.003506000000925269,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r022",
+      "strategy": "keyword",
+      "question": "含有不可哈希元素的元组能当字典键吗？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "python_functions.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276"
+      ],
+      "elapsed_seconds": 0.0032526000031793956,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r023",
+      "strategy": "keyword",
+      "question": "如何在 Python 中主动抛出异常？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.0036669999972218648,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r024",
+      "strategy": "keyword",
+      "question": "try except 用于什么？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "practice__python_errors.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.0034250999997311737,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r025",
+      "strategy": "keyword",
+      "question": "ZeroDivisionError 表示哪类错误？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.003267000000050757,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r026",
+      "strategy": "keyword",
+      "question": "TypeError 和 ValueError 分别是什么错误？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.0029565000004367903,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r027",
+      "strategy": "keyword",
+      "question": "IndexError 是索引错误吗？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.002693499998713378,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r028",
+      "strategy": "keyword",
+      "question": "raise Exception('Invalid') 表达什么意思？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.0020148000003246125,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r029",
+      "strategy": "keyword",
+      "question": "法国可颂的烘焙温度是多少？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.0024583999984315597,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r030",
+      "strategy": "keyword",
+      "question": "MySQL 覆盖索引如何优化？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.0037725000001955777,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r031",
+      "strategy": "keyword",
+      "question": "Docker 镜像多阶段构建怎么写？",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "retrieved_chunk_ids": [],
+      "elapsed_seconds": 0.0039049000006343704,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r032",
+      "strategy": "keyword",
+      "question": "FastAPI 中间件的执行顺序是什么？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.003343100001075072,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r033",
+      "strategy": "keyword",
+      "question": "Redis 哨兵如何选举主节点？",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "retrieved_chunk_ids": [],
+      "elapsed_seconds": 0.003173099998093676,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r034",
+      "strategy": "keyword",
+      "question": "请给出 Linux 内核调度算法的资料依据。",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "practice__python_errors.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.0025026000002981164,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r035",
+      "strategy": "keyword",
+      "question": "这些资料是否讲解了 Java 的垃圾回收器？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_notes.pdf",
+        "python_functions.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276"
+      ],
+      "elapsed_seconds": 0.002562900001066737,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r036",
+      "strategy": "keyword",
+      "question": "如何使用这些资料没有介绍的 asyncio.TaskGroup？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.0026567999993858393,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r001",
+      "strategy": "hybrid",
+      "question": "Python 如何使用 def 定义函数？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.01404270000057295,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r002",
+      "strategy": "hybrid",
+      "question": "函数没有显式返回值时返回什么？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_functions.txt",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.014407200000277953,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r003",
+      "strategy": "hybrid",
+      "question": "return 在函数中有什么作用？",
+      "expected_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.015111200002138503,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r004",
+      "strategy": "hybrid",
+      "question": "print 的返回值是什么？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.01472730000023148,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r005",
+      "strategy": "hybrid",
+      "question": "函数通过什么接收外部数据？",
+      "expected_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_functions.txt",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.013930599998275284,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r006",
+      "strategy": "hybrid",
+      "question": "如何把计算结果交还给调用函数的代码？",
+      "expected_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.01458220000131405,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r007",
+      "strategy": "hybrid",
+      "question": "没有写 return 的函数会返回 None 吗？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.015101100001629675,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r008",
+      "strategy": "hybrid",
+      "question": "输出信息和返回函数结果有什么区别？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.013978399998450186,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r009",
+      "strategy": "hybrid",
+      "question": "结束当前函数调用可以使用哪个关键字？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.015151499999774387,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r010",
+      "strategy": "hybrid",
+      "question": "函数的参数用于什么？",
+      "expected_sources": [
+        "python_functions.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.015433000000484753,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r011",
+      "strategy": "hybrid",
+      "question": "print 输出了文字后得到的返回值是 None 还是文字？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.014583100000891136,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r012",
+      "strategy": "hybrid",
+      "question": "在哪里能找到函数返回值和 print 的复习笔记？",
+      "expected_sources": [
+        "python_functions.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.01467649999904097,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r013",
+      "strategy": "hybrid",
+      "question": "Python 列表可以增删改吗？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.014813199999480275,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r014",
+      "strategy": "hybrid",
+      "question": "列表是否有序且可变？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "python_functions.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276"
+      ],
+      "elapsed_seconds": 0.013831399999617133,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r015",
+      "strategy": "hybrid",
+      "question": "元组可以直接替换自身元素吗？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.016136799997184426,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r016",
+      "strategy": "hybrid",
+      "question": "元组里面包含列表时能修改列表内部吗？",
+      "expected_sources": [
+        "python_containers.md"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.016436999998404644,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r017",
+      "strategy": "hybrid",
+      "question": "字典的键必须满足什么条件？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.013759099998424063,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r018",
+      "strategy": "hybrid",
+      "question": "什么情况下元组可以作为字典键？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.01466910000090138,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r019",
+      "strategy": "hybrid",
+      "question": "从哪个 Python 版本开始字典保证保留插入顺序？",
+      "expected_sources": [
+        "python_containers.md"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf",
+        "python_functions.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276"
+      ],
+      "elapsed_seconds": 0.016004299999622162,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r020",
+      "strategy": "hybrid",
+      "question": "列表支持索引和切片吗？",
+      "expected_sources": [
+        "python_containers.md"
+      ],
+      "retrieved_sources": [
+        "python_containers.md",
+        "practice__python_errors.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.014344899998832261,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r021",
+      "strategy": "hybrid",
+      "question": "元组不能增删元素，是否说明内部列表也不能改？",
+      "expected_sources": [
+        "python_containers.md"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.01529840000148397,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r022",
+      "strategy": "hybrid",
+      "question": "含有不可哈希元素的元组能当字典键吗？",
+      "expected_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.015323699997679796,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r023",
+      "strategy": "hybrid",
+      "question": "如何在 Python 中主动抛出异常？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "practice__python_errors.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.0146474000030139,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r024",
+      "strategy": "hybrid",
+      "question": "try except 用于什么？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "practice__python_errors.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.016017899997677887,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r025",
+      "strategy": "hybrid",
+      "question": "ZeroDivisionError 表示哪类错误？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.015716300000349293,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r026",
+      "strategy": "hybrid",
+      "question": "TypeError 和 ValueError 分别是什么错误？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_notes.pdf",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.01621099999829312,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r027",
+      "strategy": "hybrid",
+      "question": "IndexError 是索引错误吗？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.014106099999480648,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r028",
+      "strategy": "hybrid",
+      "question": "raise Exception('Invalid') 表达什么意思？",
+      "expected_sources": [
+        "practice__python_errors.txt"
+      ],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_functions.txt",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.015428799997607712,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r029",
+      "strategy": "hybrid",
+      "question": "法国可颂的烘焙温度是多少？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.014085700000578072,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r030",
+      "strategy": "hybrid",
+      "question": "MySQL 覆盖索引如何优化？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "practice__python_errors.txt",
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.014717300000484101,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r031",
+      "strategy": "hybrid",
+      "question": "Docker 镜像多阶段构建怎么写？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.015953000001900364,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r032",
+      "strategy": "hybrid",
+      "question": "FastAPI 中间件的执行顺序是什么？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_containers.md",
+        "python_notes.pdf",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.015891400002146838,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r033",
+      "strategy": "hybrid",
+      "question": "Redis 哨兵如何选举主节点？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_notes.pdf",
+        "practice__python_errors.txt",
+        "python_containers.md"
+      ],
+      "retrieved_chunk_ids": [
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "97081b4bfc0e1bbeab492bcb7f5478c7b33c872d22b0361868ab940811e76b86"
+      ],
+      "elapsed_seconds": 0.014156900000671158,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r034",
+      "strategy": "hybrid",
+      "question": "请给出 Linux 内核调度算法的资料依据。",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "practice__python_errors.txt",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5"
+      ],
+      "elapsed_seconds": 0.01456780000080471,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r035",
+      "strategy": "hybrid",
+      "question": "这些资料是否讲解了 Java 的垃圾回收器？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "python_notes.pdf"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35"
+      ],
+      "elapsed_seconds": 0.01610400000208756,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    },
+    {
+      "case_id": "r036",
+      "strategy": "hybrid",
+      "question": "如何使用这些资料没有介绍的 asyncio.TaskGroup？",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "python_functions.txt",
+        "python_notes.pdf",
+        "practice__python_errors.txt"
+      ],
+      "retrieved_chunk_ids": [
+        "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+        "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+        "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94"
+      ],
+      "elapsed_seconds": 0.015630600002623396,
+      "manual_review": {
+        "passed": null,
+        "notes": "待人工审查"
+      }
+    }
+  ]
+}

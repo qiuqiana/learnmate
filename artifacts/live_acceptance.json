@@ -1,0 +1,141 @@
+{
+  "created_at": "2026-11-30T07:16:06.431451+00:00",
+  "model": "deepseek-flash",
+  "embedding": "bge",
+  "storage": "mysql",
+  "checks": {
+    "rag": {
+      "answer": "Python 函数没有显式返回值时，返回 `None`。[S1][S2]\n\n- [S1] `python_notes.pdf` 第 1 页明确写道：“函数没有显式返回值时，返回 None。”\n- [S2] `python_functions.txt` 也写道：“函数没有显式返回值时，返回 None。”此外，S2 还补充说明 `print` 函数本身的返回值也是 `None`。[S2]\n\n两处资料在该问题上表述一致，无冲突。",
+      "usage": {
+        "prompt_tokens": 365,
+        "completion_tokens": 109,
+        "total_tokens": 474,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 365
+      },
+      "citation_ids_valid": true,
+      "citations": [
+        {
+          "label": "S1",
+          "chunk_id": "0cec63ce59d1a7dfa4807ece709b4e33a6407770df304398a65e25f7856f6bb5",
+          "text": "Python 函数\n函数可以通过参数接收数据，并通过 return 返回结果。\n函数没有显式返回值时，返回 None。",
+          "document_id": "3d12d78c46a0c765cf1d3c91d85e1918a915f6a2e3a9de938976a41ba9832ff1",
+          "chunk_index": 1,
+          "end_char": 59,
+          "page_number": 1,
+          "source_content_hash": "ce5d2507645fab0c05a65babb2fbe30fbc57705543cd8fd3074945cb7120fdfb",
+          "file_type": "pdf",
+          "source": "python_notes.pdf",
+          "start_char": 0,
+          "cosine_similarity": 0.813179075717926,
+          "bm25_score": 59.90429672635918,
+          "rrf_score": 0.03278688524590164
+        },
+        {
+          "label": "S2",
+          "chunk_id": "901ec2ceaa3753f73b27c9eb0c0b9ca7538793483bf514429f19bb46bd204276",
+          "text": "Python 函数复习\n\n使用 def 定义函数，可以通过参数接收数据。\n\nreturn 用于结束当前函数调用，并把结果返回给调用方。\n函数没有显式返回值时，返回 None。\n\nprint 用于输出信息，print 函数本身的返回值是 None。",
+          "end_char": 123,
+          "source_content_hash": "15e8c444b8ad4e5ca41ae4649d7700abcc1a38d243234be59d28d8d538adbaa0",
+          "file_type": "txt",
+          "start_char": 0,
+          "source": "python_functions.txt",
+          "chunk_index": 1,
+          "document_id": "73d7249f34f4819d83134d927b6dfb533a22da16794e9e975446c8fd7f10ae51",
+          "cosine_similarity": 0.7461146116256714,
+          "bm25_score": 59.12598427485316,
+          "rrf_score": 0.03225806451612903
+        },
+        {
+          "label": "S3",
+          "chunk_id": "90847301d26bd2862fd295b990d9a83490d70128be2826d231ae54854b7ead35",
+          "text": "Python 容器\n列表有序且可变，元组不能直接增删或替换自身元素。\n字典键必须可哈希。元组是否可哈希，取决于其所有元素是否可哈希。",
+          "end_char": 66,
+          "source": "python_notes.pdf",
+          "start_char": 0,
+          "source_content_hash": "473835298a17254069ccb6e7d6580da64ebcef00ae866b40ca7b4f630da8a537",
+          "file_type": "pdf",
+          "document_id": "3d12d78c46a0c765cf1d3c91d85e1918a915f6a2e3a9de938976a41ba9832ff1",
+          "chunk_index": 1,
+          "page_number": 2,
+          "cosine_similarity": 0.5937896966934204,
+          "bm25_score": 25.981430928515493,
+          "rrf_score": 0.03125763125763126
+        },
+        {
+          "label": "S4",
+          "chunk_id": "9f2a9b6af438b0f170c55d7ba420ad19c58ee9d4cb3b480aee99a61404f74b94",
+          "text": "try...except... 捕获异常\n异常错误\nZeroDivisionError 除0错\nTypeError 类型错误\nValueError 值错误\nIndexError 索引错误\n\nraise 抛出异常\neg:raise Exception('Invalid')",
+          "start_char": 0,
+          "chunk_index": 1,
+          "file_type": "txt",
+          "source": "practice__python_errors.txt",
+          "document_id": "ca4377433b12f84b2c157b2b0818f93cf3746e03bb526347ace7e8e83572d228",
+          "source_content_hash": "9f3ab3b25859ece532f969fd725056a8e29c7aaeaa1ff703db1d37a833cb7f7a",
+          "end_char": 135,
+          "cosine_similarity": 0.49357128143310547,
+          "bm25_score": 27.868977155679474,
+          "rrf_score": 0.03125763125763126
+        }
+      ],
+      "manual_review": {
+        "passed": null,
+        "notes": "待核验事实与支撑关系"
+      }
+    },
+    "plan": {
+      "payload": {
+        "plan": {
+          "topic": "Python 函数：位置参数与返回值练习",
+          "steps": [
+            {
+              "title": "复习 return 与无显式返回值时返回 None",
+              "minutes": 10
+            },
+            {
+              "title": "编写一个接收两个位置参数的函数并返回计算结果",
+              "minutes": 15
+            },
+            {
+              "title": "调用函数并把返回值赋给变量，验证打印结果",
+              "minutes": 15
+            },
+            {
+              "title": "对比 print 的返回值与 return 的返回值",
+              "minutes": 10
+            },
+            {
+              "title": "用无显式返回值的函数验证结果为 None",
+              "minutes": 10
+            }
+          ]
+        },
+        "daily_minutes": 60,
+        "mode": "live"
+      },
+      "status": "pending"
+    },
+    "agent": {
+      "answer": "当前累计学习统计如下：\n\n- **记录条数**：1 条\n- **累计学习时长**：30 分钟（0.5 小时）\n- **按主题分布**：演示：Python函数 —— 30 分钟\n\n我没有新增或修改任何记录，只执行了统计查询。",
+      "mode": "live",
+      "steps": [
+        {
+          "tool": "study_statistics",
+          "result": {
+            "record_count": 1,
+            "total_minutes": 30,
+            "total_hours": 0.5,
+            "by_topic": {
+              "演示：Python函数": 30
+            }
+          }
+        }
+      ],
+      "pending_actions": []
+    }
+  },
+  "status": "passed"
+}
