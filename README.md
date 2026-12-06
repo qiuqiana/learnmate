@@ -124,8 +124,7 @@ Windows 受限执行环境可能阻止 asyncio 创建本机套接字；若遇到
 
 `learnmate/` 是完整应用；`ai_app/` 是课程实验（前期学习所用，其实是懒得新建项目来写并且同一个项目里面遇到记不熟的地方容易找到之前用过的部分）；`tests/` 是回归和集成测试；`evals/` 是固定评测题；`scripts/` 是启动与验收工具；`sql/` 是数据库查询练习；`artifacts/` 保存实际验证结果。
 
-其余说明见 [架构与恢复](docs/architecture.md)、[代码阅读指南](docs/code-guide.md)、[历史验收记录](docs/verification.md) 和 [项目经历参考](docs/resume.md)。
-
+其余说明见 [架构与恢复](docs/architecture.md)、[代码阅读指南](docs/code-guide.md)和[历史验收记录](docs/verification.md) 
 ## Docker Compose
 
 准备 Docker 后，按照 `.env.example` 设置 `MYSQL_ROOT_PASSWORD`、`MYSQL_PASSWORD` 和 `DOCKER_DATABASE_URL`。容器数据库主机名是 `mysql`，不能沿用本机的 `127.0.0.1:3307` 连接串；密码含特殊字符时连接串中需要 URL 编码。
@@ -156,10 +155,6 @@ docker compose exec api python -m learnmate.cli seed
 首次运行时，如果记录文件不存在，程序从空列表开始。
 添加记录后，程序会自动创建记录文件。
 
-### 数据文件说明
-
-个人学习记录不加入Git版本管理。
-需要保留这些记录时，应单独备份JSON文件。
 
 ### 开发环境
 
